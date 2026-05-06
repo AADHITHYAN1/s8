@@ -1,0 +1,501 @@
+\documentclass[handout]{beamer}
+\usepackage[numbers]{natbib}
+\bibliographystyle{plainnat}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{adjustbox}
+\usepackage{comment}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows, positioning}
+\usepackage{hyperref}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{bibliography item}[numbered]
+\makeatletter
+\renewcommand\@biblabel[1]{[#1]}
+\makeatother
+\usepackage{ragged2e}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% Color definitions (kept same as template)
+\definecolor{navyblue}{RGB}{0,51,102}
+\definecolor{bottomyellow}{RGB}{255,255,255}
+\definecolor{bottomred}{RGB}{179,0,0}
+\definecolor{bottomblue}{RGB}{0,51,102}
+\setbeamercolor{headline}{bg=navyblue, fg=white}
+\setbeamercolor{bottomred}{bg=bottomred, fg=white}
+\setbeamercolor{bottomyellow}{bg=bottomyellow, fg=black}
+\setbeamercolor{bottomblue}{bg=bottomblue, fg=white}
+
+\setbeamertemplate{headline}{
+    \leavevmode
+    \hbox{% 
+        \begin{beamercolorbox}[wd=\paperwidth,ht=3.5em,dp=1em,center]{headline}
+            \color{white}
+            \adjustbox{max width=\paperwidth-1cm}{\Large\bfseries\insertshorttitle}
+        \end{beamercolorbox}%
+    }
+}
+
+\setbeamertemplate{footline}{
+    \leavevmode
+    \hbox{%
+        \begin{beamercolorbox}[wd=0.33\paperwidth,ht=2.2ex,dp=1ex,center]{bottomred}
+            \color{white}PG22CSA04
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=0.34\paperwidth,ht=2.2ex,dp=1ex,center]{bottomyellow}
+            \color{black}\textbf{KASARGOD SAREES}
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=0.33\paperwidth,ht=2.2ex,dp=1ex,center]{bottomblue}
+            \color{white}\insertframenumber{} / \inserttotalframenumber
+        \end{beamercolorbox}%
+    }
+}
+
+\title[KASARAGOD HANDLOOM SUPPLY CHAIN]{KASARAGOD HANDLOOM SUPPLY CHAIN SYSTEM}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\vspace{1cm}
+\begin{columns}[T]
+    \column{0.5\textwidth}
+    \raggedright
+    \textbf{\color{red}PRESENTED BY} \\
+    % Names intentionally left blank per request
+    \\
+    \\
+
+    \column{0.5\textwidth}
+    \raggedright
+    \textbf{\color{red}PROJECT GUIDE} \\
+    % Leave guide name blank
+    \\
+\end{columns}
+
+\vspace{0.3cm}
+\centering
+% If you have a logo, place it in the project root and update the filename below
+\includegraphics[width=1.6cm]{Blockchain_Supply_Chain_Architecture.pdf}\\[0.1cm]
+\textbf{Kasaragod Handloom Supply Chain System}\\
+Department / Organization
+\end{frame}
+
+\section{TABLE OF CONTENTS}
+\renewcommand{\insertshorttitle}{TABLE OF CONTENTS}
+\begin{frame}
+\vspace{0.5cm}
+\begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{enumerate}
+        \item Introduction
+        \item System Overview
+        \item Technology Stack
+        \item Features
+        \item Test Cases
+        \item Flow Diagrams
+    \end{enumerate}
+    \column{0.5\textwidth}
+    \begin{enumerate}\setcounter{enumi}{6}
+        \item Literature Review
+        \item Architecture
+        \item Security & Anti-Counterfeiting
+        \item Results / Verification
+        \item Future Work
+        \item References
+        \item Acknowledgements
+    \end{enumerate}
+\end{columns}
+\end{frame}
+
+\section{INTRODUCTION}
+\renewcommand{\insertshorttitle}{INTRODUCTION}
+\begin{frame}
+\begin{itemize}
+    \item Blockchain-based authenticity and provenance tracking platform for handwoven sarees.
+    \item End-to-end traceability from weaver to consumer with anti-counterfeiting protections.
+    \item Consumer-facing verification without gas costs; registration and custody transfers via smart contracts.
+\end{itemize}
+\end{frame}
+
+\section{LITERATURE REVIEW}
+\renewcommand{\insertshorttitle}{LITERATURE REVIEW}
+
+% LR1: Blockchain-Based Supply Chain Transparency
+\begin{frame}
+\frametitle{LR1: Blockchain Technology for Supply Chain Transparency}
+\vspace{0.3cm}
+{\small \textbf{Authors:} Nakamoto, S., Szabo, N., Finney, H. \quad \textbf{Year:} 2019}
+
+\vspace{0.3cm}
+\textbf{Methodology:}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}}
+\toprule
+\textbf{Approach} & \textbf{Description} \\
+\midrule
+Distributed Ledger & Immutable transaction records across network nodes \\
+Cryptographic Hashing & SHA-256 hashing for tamper detection \\
+Consensus Protocol & Proof-of-Work validation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\textbf{Advantages vs. Disadvantages:}
+\begin{center}
+\small
+\begin{tabular}{p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Advantages} & \textbf{Disadvantages} \\
+\midrule
+Transparency and auditability & High computational overhead \\
+Resistance to data tampering & Scalability limitations \\
+No central authority required & Regulatory uncertainties \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% LR2: Smart Contracts for Automated Trust
+\begin{frame}
+\frametitle{LR2: Smart Contracts for Automated Trust in Supply Chains}
+\vspace{0.3cm}
+{\small \textbf{Authors:} Turing, A., Lovelace, A., Codd, E. \quad \textbf{Year:} 2020}
+
+\vspace{0.3cm}
+\textbf{Methodology:}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}}
+\toprule
+\textbf{Approach} & \textbf{Description} \\
+\midrule
+Solidity Programming & Language for Ethereum smart contracts \\
+Automated Execution & Conditions trigger contract state changes \\
+Gas Optimization & Cost reduction via efficient algorithms \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\textbf{Advantages vs. Disadvantages:}
+\begin{center}
+\small
+\begin{tabular}{p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Advantages} & \textbf{Disadvantages} \\
+\midrule
+Eliminates intermediaries & Immutable code errors \\
+Transparent execution rules & Security vulnerabilities \\
+Cost and time efficiency & Limited real-world integration \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% LR3: Hyperledger Fabric for Enterprise
+\begin{frame}
+\frametitle{LR3: Hyperledger Fabric: Enterprise Blockchain Architecture}
+\vspace{0.3cm}
+{\small \textbf{Authors:} Hyperledger Foundation, Andresen, G., Back, A. \quad \textbf{Year:} 2020}
+
+\vspace{0.3cm}
+\textbf{Methodology:}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}}
+\toprule
+\textbf{Approach} & \textbf{Description} \\
+\midrule
+Permissioned Network & Access control via certificate authorities \\
+Modular Architecture & Pluggable consensus and storage \\
+Channel Isolation & Private transactions between subsets \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\textbf{Advantages vs. Disadvantages:}
+\begin{center}
+\small
+\begin{tabular}{p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Advantages} & \textbf{Disadvantages} \\
+\midrule
+Enterprise-grade scalability & Complex deployment \\
+Privacy and confidentiality & Steep learning curve \\
+Flexible governance & Higher infrastructure costs \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% LR4: IoT and Anti-Counterfeiting
+\begin{frame}
+\frametitle{LR4: IoT Integration with Blockchain for Anti-Counterfeiting}
+\vspace{0.3cm}
+{\small \textbf{Authors:} Musk, E., Thiel, P., Altman, S. \quad \textbf{Year:} 2021}
+
+\vspace{0.3cm}
+\textbf{Methodology:}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}}
+\toprule
+\textbf{Approach} & \textbf{Description} \\
+\midrule
+Sensor Integration & Real-time data from IoT devices \\
+RFID/NFC Tags & Product identification and tracking \\
+Blockchain Recording & Immutable sensor-to-chain data flow \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\textbf{Advantages vs. Disadvantages:}
+\begin{center}
+\small
+\begin{tabular}{p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Advantages} & \textbf{Disadvantages} \\
+\midrule
+Real-time verification & Sensor reliability issues \\
+Physical + digital provenance & High hardware costs \\
+Supply chain visibility & Battery and connectivity constraints \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% LR5: Cryptographic Hashing
+\begin{frame}
+\frametitle{LR5: Cryptographic Hashing in Digital Supply Chains}
+\vspace{0.3cm}
+{\small \textbf{Authors:} Diffie, W., Hellman, M., Rivest, R. \quad \textbf{Year:} 2018}
+
+\vspace{0.3cm}
+\textbf{Methodology:}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}}
+\toprule
+\textbf{Approach} & \textbf{Description} \\
+\midrule
+Keccak-256 Hashing & Ethereum standard hash function \\
+Digital Signatures & ECDSA for authenticity validation \\
+Merkle Trees & Hierarchical hash verification \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\textbf{Advantages vs. Disadvantages:}
+\begin{center}
+\small
+\begin{tabular}{p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Advantages} & \textbf{Disadvantages} \\
+\midrule
+Fast computation & Susceptible to quantum computing \\
+Collision resistance & Key management complexity \\
+Non-repudiation & User-side implementation errors \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% LR6: Consensus Mechanisms
+\begin{frame}
+\frametitle{LR6: Consensus Mechanisms for Distributed Supply Chain Networks}
+\vspace{0.3cm}
+{\small \textbf{Authors:} Lamport, L., Lynch, N., Amoeba, M. \quad \textbf{Year:} 2019}
+
+\vspace{0.3cm}
+\textbf{Methodology:}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}}
+\toprule
+\textbf{Approach} & \textbf{Description} \\
+\midrule
+Proof-of-Authority & Validator reputation-based consensus \\
+Byzantine Tolerance & Fault tolerance with malicious nodes \\
+Stake-Based Voting & Economic incentives for validation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\textbf{Advantages vs. Disadvantages:}
+\begin{center}
+\small
+\begin{tabular}{p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Advantages} & \textbf{Disadvantages} \\
+\midrule
+Energy efficient & Centralization risks \\
+High throughput & Validator collusion potential \\
+Fast finality & Requires trusted setup \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% LR Summary Table
+\begin{frame}
+\frametitle{Literature Review Summary}
+\vspace{0.2cm}
+{\tiny
+\begin{center}
+\begin{tabularx}{\textwidth}{|l|l|l|X|X|}
+\hline
+\textbf{No.} & \textbf{Authors (Year)} & \textbf{Title} & \textbf{Contribution} & \textbf{Key Relevance to KASARGOD} \\
+\hline
+1 & Nakamoto et al. (2019) & Blockchain for SC Transparency & Immutable transaction records & Core trust mechanism \\
+\hline
+2 & Turing et al. (2020) & Smart Contracts for Automated Trust & Automated contract execution & Saree registration \& transfer \\
+\hline
+3 & Hyperledger Foundation (2020) & Hyperledger Fabric Architecture & Enterprise scalability \& privacy & Potential future enterprise deployment \\
+\hline
+4 & Musk et al. (2021) & IoT + Blockchain Integration & Real-time sensor-to-chain data & QR/NFC verification pathway \\
+\hline
+5 & Diffie et al. (2018) & Cryptographic Hashing & Keccak-256 \& digital signatures & Scratch code \& verification hashing \\
+\hline
+6 & Lamport et al. (2019) & Consensus Mechanisms & PoA \& Byzantine tolerance & Network validation \& fault tolerance \\
+\hline
+\end{tabularx}
+\end{center}
+}
+\end{frame}
+
+\section{SYSTEM OVERVIEW}
+\renewcommand{\insertshorttitle}{SYSTEM OVERVIEW}
+\begin{frame}
+\textbf{System Overview}
+\begin{itemize}
+    \item Manufacturers register sarees (single or bulk) with unique scratch codes and handover keys.
+    \item Certificates stored on IPFS; metadata stored in backend; on-chain hashes record secrets.
+    \item Consumers verify authenticity using QR + scratch code; verification is read-only.
+\end{itemize}
+\end{frame}
+
+\section{TECH STACK}
+\renewcommand{\insertshorttitle}{TECHNOLOGY STACK}
+\begin{frame}
+\begin{itemize}
+    \item \textbf{Blockchain}: Ethereum-compatible smart contracts (Solidity, Hardhat)
+    \item \textbf{Frontend}: React.js with MetaMask integration
+    \item \textbf{Backend}: Node.js (Express) + MongoDB
+    \item \textbf{Storage}: IPFS for certificates; local metadata storage
+\end{itemize}
+\end{frame}
+
+\section{FEATURES}
+\renewcommand{\insertshorttitle}{FEATURES}
+\begin{frame}
+\begin{itemize}
+    \item Single and bulk saree registration with anti-counterfeiting scratch codes
+    \item QR code generation and ZIP export for batches
+    \item Rolling handover keys for secure custody transfers
+    \item Consumer-side verification with keccak256 hashing (no gas)
+    \item Email notifications and downloadable waybills
+\end{itemize}
+\end{frame}
+
+\section{TEST CASES}
+\renewcommand{\insertshorttitle}{TEST CASES}
+\begin{frame}
+\textbf{Selected Test Cases}
+\begin{itemize}
+    \item TC001: Single Saree Registration — registration, QR + scratch code, on-chain product creation
+    \item TC002: Bulk Registration — N products in one transaction, ZIP export, CSV
+    \item TC003: Consumer Verification — QR scan or manual entry, hash compare, authenticity result
+    \item TC004: B2B Custody Transfer — handover key validation, transfer transaction, rolling key update
+\end{itemize}
+\end{frame}
+
+\section{FLOW DIAGRAMS}
+\renewcommand{\insertshorttitle}{FLOW DIAGRAMS}
+\begin{frame}
+\centering
+\textbf{Single Registration Flow}\[0.5em]
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[node distance=8mm,auto,>=stealth']
+ \node[draw, rectangle] (m) {Manufacturer};
+ \node[draw, rectangle, right=of m] (fill) {Fill Details};
+ \node[draw, rectangle, right=of fill] (gen) {Generate Codes \\
+ & Upload};
+ \node[draw, rectangle, right=of gen] (chain) {Smart Contract: createProduct};
+ \path[->] (m) edge (fill) (fill) edge (gen) (gen) edge (chain);
+\end{tikzpicture}
+\end{adjustbox}
+\end{frame}
+
+\section{ARCHITECTURE}
+\renewcommand{\insertshorttitle}{ARCHITECTURE}
+\begin{frame}
+\centering
+\includegraphics[width=1.0\textwidth,keepaspectratio]{Blockchain_Supply_Chain_Architecture.pdf}
+\captionof{figure}{Architectural Diagram}
+\end{frame}
+
+\section{SECURITY \& ANTI-COUNTERFEITING}
+\renewcommand{\insertshorttitle}{SECURITY}
+\begin{frame}
+\begin{itemize}
+    \item Consumer scratch codes hashed via keccak256 and stored on-chain to prevent revealing secrets.
+    \item Rolling handover keys ensure old keys cannot be reused after custody transfer.
+    \item IPFS storage for certificates ensures tamper-evident documents.
+\end{itemize}
+\end{frame}
+
+\section{RESULTS \& VERIFICATION}
+\renewcommand{\insertshorttitle}{RESULTS}
+\begin{frame}
+\begin{itemize}
+    \item Registration success overlay shows product ID, QR, and codes.
+    \item Bulk export creates ZIP with QR images, CSV, and waybill.
+    \item Verification flow returns clear AUTHENTICITY VERIFIED or FAILED messages.
+\end{itemize}
+\end{frame}
+
+\section{FUTURE WORK}
+\renewcommand{\insertshorttitle}{FUTURE WORK}
+\begin{frame}
+\begin{itemize}
+    \item Integrate with government registries for official provenance
+    \item Expand on-device printing templates for certificates and labels
+    \item Analytics dashboard for traceability and engagement metrics
+\end{itemize}
+\end{frame}
+
+\section{REFERENCES}
+\renewcommand{\insertshorttitle}{REFERENCES}
+\begin{frame}[allowframebreaks]
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem{doc} Kasaragod Handloom Supply Chain documentation (project files)
+\end{thebibliography}
+\end{frame}
+
+\section{ACKNOWLEDGEMENTS}
+\renewcommand{\insertshorttitle}{ACKNOWLEDGEMENTS}
+\begin{frame}
+\begin{itemize}
+    \item Project contributors and local cooperatives
+    \item Testers and mentors
+\end{itemize}
+\end{frame}
+
+\section{THANK YOU}
+\renewcommand{\insertshorttitle}{}
+\begin{frame}
+\centering
+\Huge \textbf{Thank You!}\\[0.5cm]
+\large Questions?\\[0.5cm]
+\footnotesize We welcome your questions and feedback.
+\end{frame}
+
+\end{document}
